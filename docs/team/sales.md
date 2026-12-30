@@ -1,6 +1,6 @@
 # 刘炎旭｜行程查询、预订和票务
 
-[团队流程](../../AGENTS.md) · [接口字段](../接口文档.md) · [订单模型](../../app/domain/sales/models.py) · [用例目录](../../app/application/sales/)
+[团队分工](../../AGENTS.md) · [协作流程](../GitHub协作.md) · [接口字段](../接口文档.md) · [订单模型](../../app/domain/sales/models.py) · [用例目录](../../app/application/sales/)
 
 **首个 PR 建议用 `feat/sales-flight-search`。** 先实现旅客查询和低价日历，给岳宏伟提供一条按价格查票的稳定接口，再接建单和支付。
 

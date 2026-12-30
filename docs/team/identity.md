@@ -1,6 +1,6 @@
 # 顾一诚｜用户权限、旅客档案与客户服务
 
-[团队流程](../../AGENTS.md) · [接口字段](../接口文档.md) · [身份领域](../../app/domain/identity/) · [用例目录](../../app/application/identity/)
+[团队分工](../../AGENTS.md) · [协作流程](../GitHub协作.md) · [接口字段](../接口文档.md) · [身份领域](../../app/domain/identity/) · [用例目录](../../app/application/identity/)
 
 **首个 PR 建议用 `feat/identity-store-scope`。** 先让两个门店账号分别维护自己的旅客档案，证明从列表和单条 ID 两条路径都无法跨店访问。
 

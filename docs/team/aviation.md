@@ -1,6 +1,6 @@
 # 邹翔｜航空资源、排班与库存
 
-[团队流程](../../AGENTS.md) · [接口字段](../接口文档.md) · [航班领域](../../app/domain/aviation/) · [用例目录](../../app/application/aviation/)
+[团队分工](../../AGENTS.md) · [协作流程](../GitHub协作.md) · [接口字段](../接口文档.md) · [航班领域](../../app/domain/aviation/) · [用例目录](../../app/application/aviation/)
 
 **首个 PR 建议用 `feat/aviation-flight-store`。** 让航司发布一个次日班次后，旅客和旅行社都能查到同一条记录。不要先把整个机队系统做完才交付查票数据。
 

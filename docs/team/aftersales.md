@@ -1,6 +1,6 @@
 # 胡海涛｜售后、财务与运营统计
 
-[团队流程](../../AGENTS.md) · [接口字段](../接口文档.md) · [售后领域](../../app/domain/aftersales/) · [用例目录](../../app/application/aftersales/)
+[团队分工](../../AGENTS.md) · [协作流程](../GitHub协作.md) · [接口字段](../接口文档.md) · [售后领域](../../app/domain/aftersales/) · [用例目录](../../app/application/aftersales/)
 
 **首个 PR 建议用 `feat/aftersales-ledger`。** 先交付收支记账和余额查询，让刘炎旭可以联调定金与尾款。后续分开提交撤销、停航、退改签及报表。
 
