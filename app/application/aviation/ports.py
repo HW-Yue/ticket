@@ -41,4 +41,6 @@ class FlightQuote:
 class FlightCatalog(Protocol):
     """查票只读投影，报价由航班域生成。"""
 
+    def get(self, key: int) -> FlightQuote | None: ...
+
     def search(self, origin: str, destination: str, day: date) -> list[FlightQuote]: ...

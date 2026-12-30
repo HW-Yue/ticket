@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.router import router
+from app.application.sales.mock_checkout import CheckoutError
 from app.application.shared import MissingRecord, PendingUseCase
 from app.domain.shared import VersionConflict
 
@@ -14,6 +15,11 @@ app = FastAPI(
     description="教学框架。预览数据仅用于联调，待实现接口返回 501。",
 )
 app.include_router(router)
+
+
+@app.exception_handler(CheckoutError)
+async def checkout_error(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=409)
 
 
 @app.exception_handler(MissingRecord)

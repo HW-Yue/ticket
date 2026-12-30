@@ -6,6 +6,8 @@
 
 本域的[请求和响应模型](../../app/schemas/sales/)独立维护。单独运行 `uv run --locked python -m unittest discover -s tests/sales -t .`。
 
+支付渠道使用 [本地模拟](../../app/application/sales/mock_checkout.py)，不接真实网关。接入正式订单和库存后保留单击模拟支付和重复请求保护。
+
 ## 开发顺序
 
 1. 接手 [查票、日历和中转](../../app/application/sales/planning.py)。用邹翔提供的航班数据完成时段、价格、同行人数筛选，支持低价推荐、无班日期、同机场中转和最短转机时间。报价使用航班域提供的 quote。
