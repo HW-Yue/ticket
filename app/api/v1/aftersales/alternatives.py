@@ -4,9 +4,7 @@ from fastapi import APIRouter
 
 from app.api.deps import CurrentUser
 from app.application.aftersales import alternatives as use_cases
-from app.schemas.planning import (
-    Options,
-)
+from app.schemas.aftersales.alternatives import Options
 
 router = APIRouter(tags=["aftersales · alternatives"])
 

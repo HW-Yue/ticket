@@ -2,9 +2,9 @@ from fastapi import APIRouter
 
 from app.api.deps import AirlineUser
 from app.application.aviation import routes as use_cases
-from app.schemas.flights import RoutePlan, Schedule
-from app.schemas.operations import IdResult
-from app.schemas.responses import BatchResult, Route, RouteSummary
+from app.schemas.aviation.flights import RoutePlan, Schedule
+from app.schemas.aviation.responses import BatchResult, Route, RouteSummary
+from app.schemas.shared import IdResult
 
 router = APIRouter(prefix="/routes", tags=["aviation · routes"])
 

@@ -1,25 +1,18 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import Field, PositiveInt
+from pydantic import (
+    Field,
+    PositiveInt,
+)
 
-from app.schemas.forms import Form
+from app.schemas.shared import Form, MessageState
 
 Topic = Literal["BOOKING", "PAYMENT", "CHANGE", "REFUND", "OTHER"]
+
 Status = Literal["OPEN", "WAITING", "RESOLVED", "CLOSED"]
+
 Priority = Literal["NORMAL", "URGENT"]
-MessageState = Literal[
-    "NEW",
-    "HELD",
-    "ISSUED",
-    "BOARDED",
-    "CLOSED",
-    "EXPIRED",
-    "REFUND_DUE",
-    "REFUNDED",
-    "DISRUPTED",
-    "CHANGED",
-]
 
 
 class NewCase(Form):

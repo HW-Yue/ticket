@@ -1,6 +1,6 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.boarding import BoardingPass
+from app.domain.access import Actor
+from app.schemas.sales.boarding import BoardingPass
 
 
 def boarding_pass(user: Actor, key: int) -> BoardingPass:

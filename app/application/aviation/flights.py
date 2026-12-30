@@ -1,10 +1,10 @@
 from app.application.aviation import preview
 from app.application.shared import PendingUseCase
+from app.domain.access import Actor
 from app.domain.aviation.repository import FlightRepository
-from app.domain.identity.models import Actor
-from app.schemas.flights import Adjustment, Flight
-from app.schemas.operations import IdResult
-from app.schemas.responses import FlightView
+from app.schemas.aviation.flights import Adjustment, Flight
+from app.schemas.aviation.responses import FlightView
+from app.schemas.shared import IdResult
 
 
 def list_flights(repo: FlightRepository, user: Actor) -> list[FlightView]:

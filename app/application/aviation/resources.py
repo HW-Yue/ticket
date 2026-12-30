@@ -1,14 +1,14 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import (
+from app.domain.access import Actor
+from app.schemas.aviation.operations import (
     Aircraft,
     Airport,
     AirportInfo,
-    IdResult,
     Maintenance,
     MaintenanceInfo,
     PlaneInfo,
 )
+from app.schemas.shared import IdResult
 
 
 def airports(user: Actor, city: str | None, enabled: bool | None) -> list[AirportInfo]:

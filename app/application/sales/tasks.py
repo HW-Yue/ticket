@@ -1,6 +1,6 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.planning import TaskList, TaskType, Urgency
+from app.domain.access import Actor
+from app.schemas.sales.tasks import TaskList, TaskType, Urgency
 
 
 def pending(

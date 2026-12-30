@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 from app.api.deps import CurrentUser
 from app.application.aviation import boarding as use_cases
-from app.schemas.boarding import AirportBoard, Direction
+from app.schemas.aviation.boarding import AirportBoard, Direction
 
 router = APIRouter(tags=["aviation · boarding"])
 

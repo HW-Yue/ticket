@@ -4,7 +4,7 @@ from secrets import compare_digest, token_urlsafe
 from threading import RLock
 from time import monotonic
 
-from app.domain.identity.models import Actor, Organization
+from app.domain.access import Actor, Organization
 
 ACCOUNTS = {
     "guest": Actor("guest"),

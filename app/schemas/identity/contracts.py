@@ -1,8 +1,10 @@
 from typing import Literal
 
-from pydantic import Field
+from pydantic import (
+    Field,
+)
 
-from app.schemas.forms import Form
+from app.schemas.shared import Form
 
 
 class Passenger(Form):
@@ -13,8 +15,3 @@ class Passenger(Form):
 
 class ProfileCreate(Passenger):
     number: str
-
-
-class ProfileUpdate(Passenger):
-    # 不要求门店为了改单位而再次收集证件。
-    number: str | None = None

@@ -1,7 +1,7 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.flights import Cancellation
-from app.schemas.operations import IdResult
+from app.domain.access import Actor
+from app.schemas.aftersales.disruptions import Cancellation
+from app.schemas.shared import IdResult
 
 
 def cancel(key: int, user: Actor, preview: Cancellation | None) -> IdResult:

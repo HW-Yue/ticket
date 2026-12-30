@@ -2,8 +2,8 @@ from fastapi import APIRouter, HTTPException
 
 from app.api.deps import Credentials, CurrentUser
 from app.application.identity import auth
-from app.schemas.forms import Login
-from app.schemas.responses import Logout, Session
+from app.schemas.identity.forms import Login
+from app.schemas.identity.responses import Logout, Session
 
 router = APIRouter(prefix="/auth", tags=["演示登录"])
 

@@ -1,8 +1,10 @@
 from typing import Literal
 
-from pydantic import Field
+from pydantic import (
+    Field,
+)
 
-from app.schemas.forms import Form
+from app.schemas.shared import Form
 
 
 class Announcement(Form):

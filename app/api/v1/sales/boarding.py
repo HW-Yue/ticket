@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from app.api.deps import CurrentUser
 from app.application.sales import boarding as use_cases
-from app.schemas.boarding import BoardingPass
+from app.schemas.sales.boarding import BoardingPass
 
 router = APIRouter(tags=["sales · boarding"])
 

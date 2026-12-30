@@ -1,6 +1,6 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import SeatChoice, SeatMap
+from app.domain.access import Actor
+from app.schemas.sales.seating import SeatChoice, SeatMap
 
 
 def seat_map(key: int, user: Actor) -> SeatMap:

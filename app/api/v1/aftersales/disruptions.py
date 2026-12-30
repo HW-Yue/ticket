@@ -2,8 +2,8 @@ from fastapi import APIRouter
 
 from app.api.deps import AirlineUser
 from app.application.aftersales import disruptions as use_cases
-from app.schemas.flights import Cancellation
-from app.schemas.operations import IdResult
+from app.schemas.aftersales.disruptions import Cancellation
+from app.schemas.shared import IdResult
 
 router = APIRouter(prefix="/flights", tags=["aftersales · disruptions"])
 

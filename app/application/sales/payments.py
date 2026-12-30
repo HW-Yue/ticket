@@ -1,6 +1,6 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import IdResult
+from app.domain.access import Actor
+from app.schemas.shared import IdResult
 
 
 def deposit(key: int, user: Actor) -> IdResult:

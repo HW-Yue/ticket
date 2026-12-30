@@ -25,7 +25,7 @@ class IdentityTests(TestCase):
         from fastapi import HTTPException
 
         from app.api.deps import require_organization
-        from app.domain.identity.models import Organization, Role
+        from app.domain.access import Organization, Role
 
         self.assertIsNone(auth.login("counter", "demo123"))
         for name in ("agency", "agency2", "airline"):

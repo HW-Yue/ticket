@@ -4,10 +4,12 @@
 
 **首个 PR 建议用 `feat/aftersales-ledger`。** 先交付收支记账和余额查询，让刘炎旭可以联调定金与尾款。后续分开提交撤销、停航、退改签及报表。
 
+本域的[请求和响应模型](../../app/schemas/aftersales/)独立维护。单独运行 `uv run --locked python -m unittest discover -s tests/aftersales -t .`。
+
 ## 开发顺序
 
 1. 实现 [Accounting](../../app/application/aftersales/ports.py) 的 record 和 chain_balance。流水只追加，收款为正、退款为负、零表示无差额。重复请求不得重复入账，改签按前序订单累计到账净额。
-2. 接手 [sales/orders.py 的 cancel](../../app/application/sales/orders.py)。未付款撤销与超时释放只能成功一次。[定时任务](../../app/tasks/aftersales/) 扫描逾期未取票订单并生成待退款记录。停航先核对受影响清单，再关闭未付单、冻结已付凭证，提供免费换班或退款。
+2. 接手 [aftersales/changes.py 的 cancel](../../app/application/aftersales/changes.py)。未付款撤销与超时释放只能成功一次。[定时任务](../../app/tasks/aftersales/) 扫描逾期未取票订单并生成待退款记录。停航先核对受影响清单，再关闭未付单、冻结已付凭证，提供免费换班或退款。
 3. 实现 alternatives 和 changes，试算与正式操作共用价格规则。定金单按新价结转并退回超额部分，已出票订单结清差价，停航免费换班保留成交价。新旧单关联可查。
 4. 在 finance、reports、analytics 中处理退款、财务流水、清单、核账和渠道分析。区分记账日和起飞日，取消班次不计客座率，分母为零时按接口契约返回空值。
 
@@ -46,6 +48,6 @@
 | `GET /reports/refunds` | 按等待时长查看航班取消及逾期退款待办 | `aftersales/analytics.py` |
 | `GET /reports/routes` | 按起飞日计算航线占座率和实际客座率 | `aftersales/analytics.py` |
 | `POST /flights/{key}/cancel` | 取消班次，处理受影响订单 | `aftersales/disruptions.py` |
-| `POST /orders/{key}/cancel` | 取消未付款预订并释放座位 | `sales/orders.py` |
+| `POST /orders/{key}/cancel` | 取消未付款预订并释放座位 | `aftersales/changes.py` |
 | `POST /orders/{key}/change/{target}` | 同航线改签或航班取消后免费换班 | `aftersales/changes.py` |
 | `POST /orders/{key}/refund` | 退回取消或逾期的已收款 | `aftersales/finance.py` |

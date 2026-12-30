@@ -1,7 +1,7 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import IdResult
-from app.schemas.orders import Proof
+from app.domain.access import Actor
+from app.schemas.sales.orders import Proof
+from app.schemas.shared import IdResult
 
 
 def issue(user: Actor, key: int, data: Proof) -> IdResult:

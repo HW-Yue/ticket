@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AgencyUser
 from app.application.identity import customers as use_cases
-from app.schemas.planning import CustomerSummary
+from app.schemas.identity.customers import CustomerSummary
 
 router = APIRouter(tags=["identity · customers"])
 
