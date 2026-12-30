@@ -109,6 +109,8 @@ git pull --ff-only origin main
 git switch -c feat/sales-deposit
 ```
 
+使用 Fork 时，按 [GitHub 协作指南](docs/GitHub协作.md) 配置 upstream，拉取和同步主线时使用 upstream/main，推送到自己的 origin。
+
 ### 2. 编写与验证
 
 - API 参数和返回值都要有类型。领域模型维护业务约束，应用层编排权限与事务，仓储层参数化查询，禁止拼接用户输入。避免无关重构和全仓格式化。
@@ -140,4 +142,4 @@ git push -u origin HEAD
 - 由岳宏伟确认最新提交已获本人批准后使用 **Create a merge commit** 合并，保留任务分支的提交关系。禁止直接推送、强推或删除 main。合并后可删除已合并的远程任务分支。
 - 本地执行 `git switch main`、`git pull --ff-only origin main`、`git branch -d feat/sales-deposit`。后续任务重新拉分支。已合并变更需要回退时，使用 Revert PR，按相同流程评审。
 
-本仓库为私有仓库。规则集尚未启用时也必须遵守上述流程。owner-review 检查不通过时不得合并，即使网页允许点击合并按钮。自动检查和 GitHub 强制规则的范围见 [GitHub 协作指南](docs/GitHub协作.md)。
+本仓库为公开仓库。有写权限的成员推送任务分支，其他成员从自己的 Fork 发起 PR。owner-review 检查不通过时不得合并，即使网页允许点击合并按钮。自动检查和 GitHub 强制规则的范围见 [GitHub 协作指南](docs/GitHub协作.md)。

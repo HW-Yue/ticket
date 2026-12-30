@@ -1,10 +1,24 @@
 # GitHub 协作与合并门禁
 
-仓库 [HW-Yue/ticket](https://github.com/HW-Yue/ticket) 使用 main 作为主分支。组员先接受邀请，使用自己的账号克隆仓库，再按 [AGENTS.md 第六节](../AGENTS.md) 开发。
+仓库 [HW-Yue/ticket](https://github.com/HW-Yue/ticket) 使用 main 作为主分支。有写权限的组员使用自己的账号克隆仓库，再按 [AGENTS.md 第六节](../AGENTS.md) 开发。
 
 **每个 PR 的最新提交必须由岳宏伟（@HW-Yue）本人批准。** 同学可补充评审，但不能替代组长。新增提交后需再次申请。组长本人不能批准自己发起的 PR，涉及其贡献时由另一位成员独立复核后发起集成 PR，保留真实提交作者。
 
-[owner-review](../.github/workflows/review.yml) 只读查询 GitHub 评审记录，匹配最近一次有效决定和 PR 最新提交。尚未批准时显示失败是预期行为，提交评审后重新运行。合并前还须检查 PR 的最新评审记录并确认讨论已解决。当前私有 Free 仓库须人工遵守门禁，红色检查本身不阻止写权限用户合并或直推。
+[owner-review](../.github/workflows/review.yml) 只读查询 GitHub 评审记录，匹配最近一次有效决定和 PR 最新提交。尚未批准时显示失败是预期行为，提交评审后重新运行。合并前还须检查 PR 的最新评审记录并确认讨论已解决。主分支由规则集要求代码所有者批准，owner-review 作为补充提示。
+
+## 组员通过 Fork 协作
+
+尚未获得写权限的成员可以点击仓库右上角的 Fork。将下方 YOUR_LOGIN 换成自己的 GitHub 用户名。
+
+```bash
+git clone https://github.com/YOUR_LOGIN/ticket.git
+cd ticket
+git remote add upstream https://github.com/HW-Yue/ticket.git
+git fetch upstream
+git switch -c feat/sales-deposit upstream/main
+```
+
+按 AGENTS.md 完成修改和检查后，提交并执行 `git push -u origin HEAD`。在 GitHub 发起 PR，目标选择 `HW-Yue/ticket:main`，来源选择个人 Fork 中的任务分支。后续同步使用 `git fetch upstream` 和 `git merge upstream/main`。首次贡献的工作流可能需要维护者确认运行。
 
 ## 启用主分支保护
 
@@ -23,7 +37,7 @@
 | Allowed merge methods | 仅 Merge |
 | Restrict deletions / Block force pushes | 开启 |
 
-GitHub Free 的规则集支持公开仓库。私有仓库需要支持规则集的计划。如当前计划不支持，请保留仓库原可见性并人工执行评审流程，勿为启用门禁公开课程代码。详见 [GitHub 规则集可用范围与规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) 和 [导入规则集](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)。
+本仓库采用公开可见性。请勿上传真实旅客资料或密钥。详见 [GitHub 规则集可用范围与规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) 和 [导入规则集](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)。
 
 ## 自动检查做什么
 
