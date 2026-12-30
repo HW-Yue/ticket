@@ -11,8 +11,8 @@ router = APIRouter(prefix="/orders", tags=["sales · tickets"])
 @router.post(
     "/{key}/issue",
     summary="核验证件和凭证，结清尾款并出票",
-    openapi_extra={"x-stage": "待实现", "x-access": "航空公司管理员"},
-    responses={501: {"description": "待实现，未执行操作"}},
+    openapi_extra={"x-stage": "模拟", "x-access": "航空公司管理员"},
+    responses={409: {"description": "模拟交易校验失败"}},
 )
 def issue(user: AirlineUser, key: int, data: Proof) -> IdResult:
     return use_cases.issue(user, key, data)

@@ -77,7 +77,7 @@ async function process(cmd, o, title) {
   if (cmd === 'issue') {
     const known = personas.find((p) => p.passenger === o.passenger && p.number.endsWith(o.last4))
     body =
-      `<p>${esc(o.passenger)} · ${o.code}　核验后收尾款 ${money(o.amount - o.paid)}</p>` +
+      `<p>${esc(o.passenger)} · ${o.code}　核验后模拟收尾款 ${money(o.amount - o.paid)}</p>` +
       (known
         ? choose('number', '身份证号（演示）', [
             known.number,
@@ -87,8 +87,6 @@ async function process(cmd, o, title) {
       choose('notice', '取票通知编号', [o.notice, '错误凭证']) +
       choose('bill', '账单编号', [o.bill, '错误账单'])
   }
-  if (cmd === 'deposit')
-    body = `<p>${route(o)} · ${o.code}</p><p>票价 ¥${o.amount}，本次支付 ¥${Math.ceil(o.amount / 5)}。剩余款项于取票时付清。</p>`
   if (cmd === 'refund') body = esc(o.passenger) + ' · ' + o.code + '　确认退回 ' + money(o.paid) + '？'
   modal(title + ' · #' + id, body, cmd === 'print' ? '打印' : '确认', async (data) => {
     if (cmd === 'print') return window.print()
@@ -102,6 +100,7 @@ async function process(cmd, o, title) {
         : '')
     await api(path, cmd === 'issue' ? data : {})
     state.filter = ''
+    if (cmd === 'issue') return '模拟尾款支付成功 · 已出票'
   })
   if (cmd === 'change') {
     const select = $('[name=target]')
@@ -125,8 +124,20 @@ async function process(cmd, o, title) {
     select.onchange()
   }
 }
-export const orderActions = { orderDetail }
-for (const cmd of ['cancelOrder', 'deposit', 'issue', 'board', 'change', 'refund', 'print']) {
+async function deposit(id, node) {
+  if (node.disabled) return
+  node.disabled = true
+  try {
+    await api('orders/' + id + '/deposit', {})
+    state.filter = ''
+    toast('模拟支付成功 · 已生成取票通知和账单')
+    window.dispatchEvent(new Event('reload-page'))
+  } finally {
+    node.disabled = false
+  }
+}
+export const orderActions = { orderDetail, deposit }
+for (const cmd of ['cancelOrder', 'issue', 'board', 'change', 'refund', 'print']) {
   orderActions[cmd] = (id, node) =>
     process(
       cmd,
@@ -192,7 +203,7 @@ function orderHTML(o) {
     if (o.state === 'NEW')
       actions +=
         btn('取消预订', 'cancelOrder', o.id, 'danger') +
-        btn('付定金 ' + money(Math.ceil(o.amount / 5)), 'deposit', o.id)
+        btn('模拟付定金 ' + money(Math.ceil(o.amount / 5)), 'deposit', o.id)
     if (['HELD', 'ISSUED', 'BOARDED'].includes(o.state)) actions += btn('查看凭证', 'print', o.id)
     if (o.state === 'DISRUPTED' || (['HELD', 'ISSUED'].includes(o.state) && date(o) > today()))
       actions += btn(o.state === 'DISRUPTED' ? '免费换班' : '改签', 'change', o.id)
