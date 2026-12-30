@@ -1,0 +1,42 @@
+name: Owner review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  pull-requests: read
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  approval:
+    if: github.event.pull_request.base.ref == 'main'
+    name: owner-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # 只读 GitHub 评审记录，不检出或执行 PR 中的代码。
+      - name: Check approval for the latest commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/pulls/$PR"
+          head_sha=$(gh api "$endpoint" --jq .head.sha)
+          gh api --paginate --slurp "$endpoint/reviews?per_page=100" > "$RUNNER_TEMP/reviews.json"
+          if ! jq -e --arg sha "$head_sha" '
+            [ .[][] | select(.user.login == "HW-Yue")
+              | select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED") ]
+            | sort_by(.id) | last
+            | .state == "APPROVED" and .commit_id == $sha
+          ' "$RUNNER_TEMP/reviews.json" >/dev/null; then
+            echo "::error::最新提交尚未获得 @HW-Yue 的 Approve，禁止合并。"
+            exit 1
+          fi

@@ -1,0 +1,11 @@
+[project]
+name = "ticket"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "pymysql[rsa]>=1.2.4",
+    "python-dotenv>=1.2.5",
+    "sqlalchemy>=2.1.10",
+    "uvicorn",
+]

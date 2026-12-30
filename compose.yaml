@@ -1,0 +1,22 @@
+name: ticket-course
+services:
+  db:
+    image: registry.cn-hangzhou.aliyuncs.com/xfg-studio/mysql:8.0.32
+    platform: linux/amd64
+    pull_policy: never
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ticket_demo
+      MYSQL_USER: ticket_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?请先创建 .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+volumes:
+  mysql_data:
