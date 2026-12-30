@@ -17,6 +17,6 @@
 
 ## 评审重点
 
-请 @HW-Yue 评审最新提交。只有岳宏伟本人 Approve 并且 ticket-ci 与 owner-review 通过后才能合并。
+组员请 @HW-Yue 批准最新提交。@HW-Yue 本人发起的 PR 免人工审批。所有 PR 都要通过 ticket-ci 和 owner-review。
 
 请指出需要哪位成员重点确认的业务规则或兼容性问题。

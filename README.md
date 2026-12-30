@@ -16,4 +16,4 @@ Python 3.11+、FastAPI、原版三端静态页面。运行 `uv run python main.p
 
 入口为 `app/main.py`。以 `GET /api/v1/flights` 为例，路由经航空域 deps 注入内存仓储，调用应用层 flights.list_flights，使用领域对象和协议，再按 FlightView 输出。SQL 仓储与跨域协议等待成员实现。
 
-协作开发请先阅读 [团队开发规范](AGENTS.md) 和 [GitHub 首次发布与主分支保护](docs/GitHub协作.md)。提交前执行 `bash tools/check.sh`。
+协作开发请先阅读 [团队开发规范](AGENTS.md) 和 [同仓库协作与主分支保护](docs/GitHub协作.md)。提交前执行 `bash tools/check.sh`。
