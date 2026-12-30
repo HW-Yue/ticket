@@ -1,6 +1,6 @@
 # 岳宏伟｜独立语音助手、系统集成和评审
 
-[团队流程](../../AGENTS.md) · [联调指南](../联调指南.md) · [OpenAPI](../openapi.json) · [主线门禁](../GitHub协作.md)
+[团队分工](../../AGENTS.md) · [协作流程](../GitHub协作.md) · [联调指南](../联调指南.md) · [OpenAPI](../openapi.json) · [主线门禁](../GitHub协作.md)
 
 **首个里程碑是语音查价。** 在独立服务 `ticket-agent` 的 `feat/agent-voice-input` 分支打通语音输入、识别文本、调用查票接口和展示候选航班。当前仓库只负责机票业务、公开契约和集成配置。
 
