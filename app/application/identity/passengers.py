@@ -1,8 +1,9 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import IdResult
-from app.schemas.passengers import ProfileCreate, ProfileUpdate
-from app.schemas.responses import Profile, RecentTraveler
+from app.domain.access import Actor
+from app.schemas.identity.contracts import ProfileCreate
+from app.schemas.identity.passengers import ProfileUpdate
+from app.schemas.identity.responses import Profile, RecentTraveler
+from app.schemas.shared import IdResult
 
 
 def recent(user: Actor) -> list[RecentTraveler]:

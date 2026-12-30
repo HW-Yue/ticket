@@ -2,9 +2,10 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AgencyUser
 from app.application.identity import passengers as use_cases
-from app.schemas.operations import IdResult
-from app.schemas.passengers import ProfileCreate, ProfileUpdate
-from app.schemas.responses import Profile, RecentTraveler
+from app.schemas.identity.contracts import ProfileCreate
+from app.schemas.identity.passengers import ProfileUpdate
+from app.schemas.identity.responses import Profile, RecentTraveler
+from app.schemas.shared import IdResult
 
 router = APIRouter(tags=["identity · passengers"])
 

@@ -1,9 +1,11 @@
 from uuid import UUID
 
-from pydantic import PositiveInt
+from pydantic import (
+    PositiveInt,
+)
 
-from app.schemas.forms import Form
-from app.schemas.passengers import ProfileCreate
+from app.schemas.identity.contracts import ProfileCreate
+from app.schemas.shared import Form
 
 
 class BookingRequest(Form):

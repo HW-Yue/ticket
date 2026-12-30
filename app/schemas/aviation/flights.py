@@ -1,9 +1,13 @@
 from datetime import date, timedelta
 from typing import Annotated, Self
 
-from pydantic import Field, NaiveDatetime, model_validator
+from pydantic import (
+    Field,
+    NaiveDatetime,
+    model_validator,
+)
 
-from app.schemas.forms import Form
+from app.schemas.shared import Form
 
 
 class Adjustment(Form):
@@ -46,7 +50,3 @@ class Schedule(Form):
     start: date
     end: date
     weekdays: set[Annotated[int, Field(ge=1, le=7)]] = Field(min_length=1)
-
-
-class Cancellation(Form):
-    affected: dict[int, str] | None = None

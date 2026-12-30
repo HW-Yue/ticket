@@ -89,4 +89,4 @@ git fetch --prune origin
 - uv 使用锁文件运行，依赖清单和锁文件不一致则失败。
 - 检查 Git 索引中常见的环境文件、数据库、虚拟环境、私钥和 IDE 文件名。此项不扫描文件内容。
 - Ruff 检查 Python 代码及格式，Node 检查 public 中的 JavaScript 模块语法。
-- 运行 unittest，包含领域规则、SQL 基类回滚和 OpenAPI 文档一致性。当前没有启动真实 MySQL、浏览器或外部语音服务，相关联调结果由提交人附在 PR。
+- 运行 unittest，包含跨域导入限制、任务书与实际路由归属、领域规则、SQL 基类回滚和 OpenAPI 文档一致性。当前没有启动真实 MySQL、浏览器或外部语音服务，相关联调结果由提交人附在 PR。

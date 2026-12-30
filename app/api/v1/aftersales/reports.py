@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from app.api.deps import AirlineUser
 from app.application.aftersales import reports as use_cases
-from app.schemas.responses import Snapshot
+from app.schemas.aftersales.responses import Snapshot
 
 router = APIRouter(prefix="/reports", tags=["aftersales · reports"])
 

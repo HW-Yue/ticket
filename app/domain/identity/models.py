@@ -1,27 +1,9 @@
 from dataclasses import dataclass
+from datetime import datetime
 from enum import StrEnum
 
+from app.domain.access import Organization, Role
 from app.domain.shared import Aggregate
-
-
-class Role(StrEnum):
-    PASSENGER = "旅客"
-    ADMIN = "管理员"
-
-
-class Organization(StrEnum):
-    AGENCY = "旅行社"
-    AIRLINE = "航空公司"
-
-
-@dataclass(frozen=True)
-class Actor:
-    account: str
-    organization: Organization | None = None
-
-    @property
-    def role(self) -> Role:
-        return Role.ADMIN if self.organization else Role.PASSENGER
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -44,3 +26,33 @@ class Account(Aggregate):
     @property
     def role(self) -> Role:
         return Role.ADMIN if self.organization else Role.PASSENGER
+
+
+class CaseState(StrEnum):
+    OPEN = "OPEN"
+    WAITING = "WAITING"
+    RESOLVED = "RESOLVED"
+    CLOSED = "CLOSED"
+
+
+@dataclass(frozen=True, kw_only=True)
+class ServiceCase(Aggregate):
+    booking: int
+    owner: str
+    subject: str
+    state: CaseState = CaseState.OPEN
+
+
+@dataclass(frozen=True, kw_only=True)
+class Announcement(Aggregate):
+    title: str
+    body: str
+    audience: str
+    published: bool = False
+
+
+@dataclass(frozen=True, kw_only=True)
+class MessageReceipt(Aggregate):
+    account: str
+    event_id: int
+    seen: datetime

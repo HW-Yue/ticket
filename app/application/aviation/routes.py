@@ -1,8 +1,8 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.flights import RoutePlan, Schedule
-from app.schemas.operations import IdResult
-from app.schemas.responses import BatchResult, Route, RouteSummary
+from app.domain.access import Actor
+from app.schemas.aviation.flights import RoutePlan, Schedule
+from app.schemas.aviation.responses import BatchResult, Route, RouteSummary
+from app.schemas.shared import IdResult
 
 
 def plans(user: Actor) -> list[RouteSummary]:

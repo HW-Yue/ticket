@@ -2,9 +2,9 @@ from fastapi import APIRouter
 
 from app.api.deps import Buyer, CurrentUser
 from app.application.sales import orders as use_cases
-from app.schemas.operations import IdResult
-from app.schemas.orders import QuotedBooking, QuotedProfileBooking
-from app.schemas.responses import Journey, JourneyDetails
+from app.schemas.sales.orders import QuotedBooking, QuotedProfileBooking
+from app.schemas.sales.responses import Journey, JourneyDetails
+from app.schemas.shared import IdResult
 
 router = APIRouter(prefix="/orders", tags=["sales · orders"])
 
@@ -39,13 +39,3 @@ def detail(key: int, user: CurrentUser) -> JourneyDetails:
 )
 def reserve(data: QuotedBooking | QuotedProfileBooking, user: Buyer) -> IdResult:
     return use_cases.reserve(data, user)
-
-
-@router.post(
-    "/{key}/cancel",
-    summary="取消未付款预订并释放座位",
-    openapi_extra={"x-stage": "待实现", "x-access": "登录"},
-    responses={501: {"description": "待实现，未执行操作"}},
-)
-def cancel(key: int, user: CurrentUser) -> IdResult:
-    return use_cases.cancel(key, user)

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import CurrentUser
 from app.application.sales import seating as use_cases
-from app.schemas.operations import SeatChoice, SeatMap
+from app.schemas.sales.seating import SeatChoice, SeatMap
 
 router = APIRouter(tags=["sales · seating"])
 

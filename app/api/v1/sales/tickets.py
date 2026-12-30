@@ -2,8 +2,8 @@ from fastapi import APIRouter
 
 from app.api.deps import AirlineUser
 from app.application.sales import tickets as use_cases
-from app.schemas.operations import IdResult
-from app.schemas.orders import Proof
+from app.schemas.sales.orders import Proof
+from app.schemas.shared import IdResult
 
 router = APIRouter(prefix="/orders", tags=["sales · tickets"])
 

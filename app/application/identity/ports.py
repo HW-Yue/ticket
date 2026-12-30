@@ -1,6 +1,7 @@
 from typing import Protocol
 
-from app.domain.identity.models import Actor, PassengerProfile
+from app.domain.access import Actor
+from app.domain.identity.models import PassengerProfile
 
 
 class ProfileAccess(Protocol):

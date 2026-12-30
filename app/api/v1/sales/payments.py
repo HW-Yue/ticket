@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from app.api.deps import CurrentUser
 from app.application.sales import payments as use_cases
-from app.schemas.operations import IdResult
+from app.schemas.shared import IdResult
 
 router = APIRouter(tags=["sales · payments"])
 

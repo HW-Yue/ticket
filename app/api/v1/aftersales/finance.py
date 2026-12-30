@@ -5,8 +5,8 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AirlineUser, CurrentUser
 from app.application.aftersales import finance as use_cases
-from app.schemas.operations import IdResult
-from app.schemas.responses import LedgerPage
+from app.schemas.aftersales.responses import LedgerPage
+from app.schemas.shared import IdResult
 
 router = APIRouter(tags=["aftersales · finance"])
 

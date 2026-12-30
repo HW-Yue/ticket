@@ -1,13 +1,12 @@
 from fastapi import APIRouter, Query
 
 from app.api.deps import AirlineUser, Buyer, CurrentUser
-from app.application.aftersales import support as use_cases
-from app.schemas.support import (
+from app.application.identity import support as use_cases
+from app.schemas.identity.support import (
     CaseDetails,
     CasePage,
     Inbox,
     MarkRead,
-    MessageState,
     NewCase,
     Priority,
     QueueStats,
@@ -17,8 +16,9 @@ from app.schemas.support import (
     Topic,
     Triage,
 )
+from app.schemas.shared import MessageState
 
-router = APIRouter(tags=["aftersales · support"])
+router = APIRouter(tags=["identity · support"])
 
 
 @router.get(

@@ -2,9 +2,9 @@ from datetime import date
 from typing import Literal
 
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import IdResult
-from app.schemas.responses import LedgerPage
+from app.domain.access import Actor
+from app.schemas.aftersales.responses import LedgerPage
+from app.schemas.shared import IdResult
 
 
 def refund(key: int, user: Actor) -> IdResult:

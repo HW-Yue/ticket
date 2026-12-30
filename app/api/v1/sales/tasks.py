@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import Buyer
 from app.application.sales import tasks as use_cases
-from app.schemas.planning import TaskList, TaskType, Urgency
+from app.schemas.sales.tasks import TaskList, TaskType, Urgency
 
 router = APIRouter(tags=["sales · tasks"])
 

@@ -1,14 +1,10 @@
 from datetime import date
 
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.operations import (
-    Availability,
-    Dispatch,
-    DispatchInfo,
-    IdResult,
-    Transfer,
-)
+from app.domain.access import Actor
+from app.schemas.aviation.contracts import Dispatch, DispatchInfo
+from app.schemas.aviation.operations import Availability
+from app.schemas.shared import IdResult
 
 
 def schedule(
@@ -31,9 +27,3 @@ def withdraw(key: int, user: Actor) -> IdResult:
 
 def flight(key: int, user: Actor) -> DispatchInfo:
     raise PendingUseCase("aviation.dispatch.flight")
-
-
-def transfers(
-    user: Actor, day: date, origin: str, destination: str, max_wait: int
-) -> list[Transfer]:
-    raise PendingUseCase("aviation.dispatch.transfers")

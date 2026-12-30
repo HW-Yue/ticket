@@ -1,12 +1,12 @@
 from fastapi import APIRouter
 
 from app.api.deps import AirlineUser, CurrentUser
-from app.application.aftersales import announcements as use_cases
-from app.schemas.announcements import Announcement
-from app.schemas.operations import IdResult
-from app.schemas.responses import News
+from app.application.identity import announcements as use_cases
+from app.schemas.identity.announcements import Announcement
+from app.schemas.identity.responses import News
+from app.schemas.shared import IdResult
 
-router = APIRouter(prefix="/announcements", tags=["aftersales · announcements"])
+router = APIRouter(prefix="/announcements", tags=["identity · announcements"])
 
 
 @router.get(

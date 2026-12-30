@@ -1,11 +1,10 @@
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.support import (
+from app.domain.access import Actor
+from app.schemas.identity.support import (
     CaseDetails,
     CasePage,
     Inbox,
     MarkRead,
-    MessageState,
     NewCase,
     Priority,
     QueueStats,
@@ -15,6 +14,7 @@ from app.schemas.support import (
     Topic,
     Triage,
 )
+from app.schemas.shared import MessageState
 
 
 def messages(
@@ -25,15 +25,15 @@ def messages(
     unread: bool,
     state: MessageState | None,
 ) -> Inbox:
-    raise PendingUseCase("aftersales.support.messages")
+    raise PendingUseCase("identity.support.messages")
 
 
 def read_through(user: Actor, data: MarkRead) -> ReadCount:
-    raise PendingUseCase("aftersales.support.read_through")
+    raise PendingUseCase("identity.support.read_through")
 
 
 def read_one(user: Actor, key: int) -> ReadCount:
-    raise PendingUseCase("aftersales.support.read_one")
+    raise PendingUseCase("identity.support.read_one")
 
 
 def cases(
@@ -45,36 +45,36 @@ def cases(
     page: int,
     size: int,
 ) -> CasePage:
-    raise PendingUseCase("aftersales.support.cases")
+    raise PendingUseCase("identity.support.cases")
 
 
 def create(user: Actor, data: NewCase) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.create")
+    raise PendingUseCase("identity.support.create")
 
 
 def overview(user: Actor) -> list[QueueStats]:
-    raise PendingUseCase("aftersales.support.overview")
+    raise PendingUseCase("identity.support.overview")
 
 
 def detail(user: Actor, key: int) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.detail")
+    raise PendingUseCase("identity.support.detail")
 
 
 def reply(user: Actor, key: int, data: Reply) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.reply")
+    raise PendingUseCase("identity.support.reply")
 
 
 def priority(user: Actor, key: int, data: Triage) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.priority")
+    raise PendingUseCase("identity.support.priority")
 
 
 def resolve(user: Actor, key: int, data: Reply) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.resolve")
+    raise PendingUseCase("identity.support.resolve")
 
 
 def reopen(user: Actor, key: int, data: Reply) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.reopen")
+    raise PendingUseCase("identity.support.reopen")
 
 
 def close(user: Actor, key: int, revision: int) -> CaseDetails:
-    raise PendingUseCase("aftersales.support.close")
+    raise PendingUseCase("identity.support.close")

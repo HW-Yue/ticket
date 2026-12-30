@@ -4,6 +4,8 @@
 
 **首个 PR 建议用 `feat/aviation-flight-store`。** 让航司发布一个次日班次后，旅客和旅行社都能查到同一条记录。不要先把整个机队系统做完才交付查票数据。
 
+本域的[请求和响应模型](../../app/schemas/aviation/)独立维护。单独运行 `uv run --locked python -m unittest discover -s tests/aviation -t .`。
+
 ## 开发顺序
 
 1. 在 [flights.py](../../app/application/aviation/flights.py) 实现发布、详情、调整和删除。API 在 [同名路由](../../app/api/v1/aviation/flights.py)。实现 FlightRepository，将 [预览依赖](../../app/api/v1/aviation/deps.py) 替换为真实仓储，移除固定的成交版本和可售状态。主键使用班次 ID，避免同号跨日共享库存。
@@ -13,7 +15,7 @@
 ## 协作边界
 
 - 维护 [领域仓储协议](../../app/domain/aviation/repository.py)、[仓储实现](../../app/repositories/aviation/) 和 `migrations/aviation/`。主要请求模型为 flights.py、operations.py。对照 [航班页面](../../public/js/flights.js) 和 [排班页面](../../public/js/routes.js)。
-- 刘炎旭维护 aviation/planning.py 和 dispatch.py 中的 transfers。提前约定下游需要的到达时间、余座和报价字段。胡海涛负责航班取消后的订单安置。
+- 刘炎旭在 sales/planning.py 处理查票和中转，通过 FlightCatalog 读取航班。提前约定下游需要的到达时间、余座和报价字段。胡海涛负责航班取消后的订单安置。
 - 库存始终满足可售数 + 锁定数 + 已售数 = 容量。多个班次按 ID 升序加锁，禁止在库存仓储内单独提交。
 
 ## 验收

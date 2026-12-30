@@ -4,13 +4,9 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AirlineUser, CurrentUser
 from app.application.aviation import dispatch as use_cases
-from app.schemas.operations import (
-    Availability,
-    Dispatch,
-    DispatchInfo,
-    IdResult,
-    Transfer,
-)
+from app.schemas.aviation.contracts import Dispatch, DispatchInfo
+from app.schemas.aviation.operations import Availability
+from app.schemas.shared import IdResult
 
 router = APIRouter(tags=["aviation · dispatch"])
 
@@ -69,19 +65,3 @@ def withdraw(key: int, user: AirlineUser) -> IdResult:
 )
 def flight(key: int, user: CurrentUser) -> DispatchInfo:
     return use_cases.flight(key, user)
-
-
-@router.get(
-    "/transfers",
-    summary="按总票价查同机场一次中转方案，分段购票",
-    openapi_extra={"x-stage": "待实现", "x-access": "登录"},
-    responses={501: {"description": "待实现，未执行操作"}},
-)
-def transfers(
-    user: CurrentUser,
-    day: date,
-    origin: str = Query(min_length=1, max_length=30),
-    destination: str = Query(min_length=1, max_length=30),
-    max_wait: int = Query(360, ge=15, le=1440),
-) -> list[Transfer]:
-    return use_cases.transfers(user, day, origin, destination, max_wait)

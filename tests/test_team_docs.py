@@ -1,6 +1,7 @@
 import json
 import re
 from collections import Counter
+from importlib import import_module
 from pathlib import Path
 from unittest import TestCase
 
@@ -29,6 +30,18 @@ class TeamDocsTests(TestCase):
             for operation, module in re.findall(
                 r"^\| `([A-Z]+ /[^`]+)` \| .*? \| `([^`]+\.py)` \|$", doc, re.MULTILINE
             ):
+                self.assertEqual(module.split("/")[0], name)
+                controller = import_module(
+                    "app.api.v1." + module[:-3].replace("/", ".")
+                )
+                self.assertIn(
+                    operation,
+                    {
+                        f"{method} {route.path}"
+                        for route in controller.router.routes
+                        for method in route.methods
+                    },
+                )
                 assigned[operation] += 1
                 for layer in ["app/api/v1", "app/application"]:
                     self.assertTrue((ROOT / layer / module).is_file(), module)

@@ -1,12 +1,17 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import (
+    BaseModel,
+    Field,
+)
 
-from app.schemas.support import MessageState
+from app.schemas.shared import MessageState
 
 Channel = Literal["guest", "agency", "agency2"]
+
 Group = Literal["day", "channel", "kind", "route"]
+
 Severity = Literal["ERROR", "WARNING"]
 
 

@@ -2,15 +2,15 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AirlineUser
 from app.application.aviation import resources as use_cases
-from app.schemas.operations import (
+from app.schemas.aviation.operations import (
     Aircraft,
     Airport,
     AirportInfo,
-    IdResult,
     Maintenance,
     MaintenanceInfo,
     PlaneInfo,
 )
+from app.schemas.shared import IdResult
 
 router = APIRouter(tags=["aviation · resources"])
 

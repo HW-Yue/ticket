@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query
 
 from app.api.deps import AgencyUser, AirlineUser
 from app.application.aftersales import analytics as use_cases
-from app.schemas.analytics import (
+from app.schemas.aftersales.analytics import (
     ActivityPage,
     AuditSummary,
     Channel,
@@ -17,7 +17,7 @@ from app.schemas.analytics import (
     Settlement,
     Statement,
 )
-from app.schemas.support import MessageState
+from app.schemas.shared import MessageState
 
 router = APIRouter(tags=["aftersales · analytics"])
 

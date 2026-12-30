@@ -2,9 +2,9 @@ from fastapi import APIRouter
 
 from app.api.deps import AirlineUser, CurrentUser
 from app.application.aviation import flights as use_cases
-from app.schemas.flights import Adjustment, Flight
-from app.schemas.operations import IdResult
-from app.schemas.responses import FlightView
+from app.schemas.aviation.flights import Adjustment, Flight
+from app.schemas.aviation.responses import FlightView
+from app.schemas.shared import IdResult
 
 from .deps import FlightStore
 

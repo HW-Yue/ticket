@@ -1,8 +1,8 @@
 from datetime import date
 
 from app.application.shared import PendingUseCase
-from app.domain.identity.models import Actor
-from app.schemas.analytics import (
+from app.domain.access import Actor
+from app.schemas.aftersales.analytics import (
     ActivityPage,
     AuditSummary,
     Channel,
@@ -15,7 +15,7 @@ from app.schemas.analytics import (
     Settlement,
     Statement,
 )
-from app.schemas.support import MessageState
+from app.schemas.shared import MessageState
 
 
 def cash(
