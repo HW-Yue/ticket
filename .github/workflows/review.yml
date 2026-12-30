@@ -29,10 +29,15 @@ jobs:
         run: |
           set -euo pipefail
           endpoint="repos/$GITHUB_REPOSITORY/pulls/$PR"
-          head_sha=$(gh api "$endpoint" --jq .head.sha)
+          pr_info=$(gh api "$endpoint")
+          if jq -e '.user.id == 161243157' <<< "$pr_info" >/dev/null; then
+            echo "Owner-authored PR: no manual approval required."
+            exit 0
+          fi
+          head_sha=$(jq -r .head.sha <<< "$pr_info")
           gh api --paginate --slurp "$endpoint/reviews?per_page=100" > "$RUNNER_TEMP/reviews.json"
           if ! jq -e --arg sha "$head_sha" '
-            [ .[][] | select(.user.login == "HW-Yue")
+            [ .[][] | select(.user.id == 161243157)
               | select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED") ]
             | sort_by(.id) | last
             | .state == "APPROVED" and .commit_id == $sha

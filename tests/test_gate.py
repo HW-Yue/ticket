@@ -27,6 +27,6 @@ class GateTests(TestCase):
             for r in config["rules"]
             if r["type"] == "required_status_checks"
         )
-        workflow = (root / "workflows/ci.yml").read_text()
+        workflow = "\n".join(p.read_text() for p in (root / "workflows").glob("*.yml"))
         for check in checks:
             self.assertIn("    name: " + check["context"], workflow.splitlines())

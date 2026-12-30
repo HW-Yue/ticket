@@ -1,43 +1,29 @@
-# GitHub 协作与合并门禁
+# HW-Yue/ticket 协作者指南
 
-仓库 [HW-Yue/ticket](https://github.com/HW-Yue/ticket) 使用 main 作为主分支。有写权限的组员使用自己的账号克隆仓库，再按 [AGENTS.md 第六节](../AGENTS.md) 开发。
+组员先读 [AGENTS.md](../AGENTS.md) 第二节。大家使用同一仓库、自己的账号和短期任务分支。组长的语音服务保持独立。
 
-**每个 PR 的最新提交必须由岳宏伟（@HW-Yue）本人批准。** 同学可补充评审，但不能替代组长。新增提交后需再次申请。组长本人不能批准自己发起的 PR，涉及其贡献时由另一位成员独立复核后发起集成 PR，保留真实提交作者。
+## 开通写权限
 
-[owner-review](../.github/workflows/review.yml) 只读查询 GitHub 评审记录，匹配最近一次有效决定和 PR 最新提交。尚未批准时显示失败是预期行为，提交评审后重新运行。合并前还须检查 PR 的最新评审记录并确认讨论已解决。主分支由规则集要求代码所有者批准，owner-review 作为补充提示。
+岳宏伟在仓库 Settings → Collaborators 中按 GitHub 用户名邀请组员。组员接受邀请后直接克隆 https://github.com/HW-Yue/ticket.git 。仓库已公开，任何人可读，只有获得写权限的组员可以推送任务分支。不得共享账号、SSH 私钥或访问令牌。
 
-## 组员通过 Fork 协作
+## 谁需要批准
 
-尚未获得写权限的成员可以点击仓库右上角的 Fork。将下方 YOUR_LOGIN 换成自己的 GitHub 用户名。
+| PR 发起人 | 人工审批 | 合并条件 |
+|---|---|---|
+| 组员 | @HW-Yue 对最新提交选择 Approve | 同步 main、检查通过、讨论解决 |
+| @HW-Yue 本人 | 免人工审批 | 同步 main、检查通过、讨论解决 |
 
-```bash
-git clone https://github.com/YOUR_LOGIN/ticket.git
-cd ticket
-git remote add upstream https://github.com/HW-Yue/ticket.git
-git fetch upstream
-git switch -c feat/sales-deposit upstream/main
-```
+[主线规则](../.github/main-ruleset.json) 对所有人适用，限制直推、删除和强推，只允许 Merge Commit。[评审规则](../.github/review-ruleset.json) 要求 [CODEOWNERS](../.github/CODEOWNERS) 批准，给仓库所有者保留仅限 PR 的例外。GitHub 原生例外按操作人判断，[owner-review](../.github/workflows/review.yml) 另外按 PR 发起人检查，组长不能据此跳过组员的审批。两套规则分别在 GitHub Settings → Rules → Rulesets 管理。修改本地 JSON 不会自动更新远端。
 
-按 AGENTS.md 完成修改和检查后，提交并执行 `git push -u origin HEAD`。在 GitHub 发起 PR，目标选择 `HW-Yue/ticket:main`，来源选择个人 Fork 中的任务分支。后续同步使用 `git fetch upstream` 和 `git merge upstream/main`。首次贡献的工作流可能需要维护者确认运行。
+## 常见阻塞
 
-## 启用主分支保护
-
-**仅提交工作流不会禁止直推。** 先让 main 上的 Ticket CI 成功运行一次，确认 Actions 已启用，检查名为 `ticket-ci`。
-
-1. 在 Settings → General → Pull Requests 中允许 **Merge commits**。不要启用强制线性历史，这会阻止本项目约定的合并提交。
-2. 打开 Settings → Rules → Rulesets → New ruleset → Import a ruleset，上传本地 [.github/main-ruleset.json](../.github/main-ruleset.json)。核对目标是 `refs/heads/main`，状态为 Active，绕过名单为空，保存规则。修改本地 JSON 后需要在 GitHub 同步更新。
-3. 核对以下选项。如果无法导入，在同一位置新建 branch ruleset 并手工勾选。必需检查从最近运行的任务中选择 `ticket-ci`，来源选择 GitHub Actions。
-4. 用一个小的文档 PR 验证。未通过检查或缺少批准时应禁止合并。请岳宏伟批准后再合并。检查执行失败时在 Actions 查看具体步骤，不要关闭保护。
-
-| 规则 | 设置 |
+| 现象 | 处理方式 |
 |---|---|
-| Require a pull request before merging | 1 人批准，要求代码所有者 @HW-Yue 审批，新增可评审提交后撤销旧批准，最近一次推送须由其他人批准 |
-| Require conversation resolution | 所有评审讨论已解决 |
-| Require status checks to pass | 必需检查 ticket-ci，要求分支与主线同步 |
-| Allowed merge methods | 仅 Merge |
-| Restrict deletions / Block force pushes | 开启 |
-
-本仓库采用公开可见性。请勿上传真实旅客资料或密钥。详见 [GitHub 规则集可用范围与规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) 和 [导入规则集](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)。
+| 推送任务分支报 403 | 确认已接受邀请，`git remote -v` 指向本仓库，本机凭据属于自己的账号 |
+| main 推送被拒 | 将当前提交保留在新分支，用 `git switch -c fix/域名-任务` 和 `git push -u origin HEAD` 后发起 PR |
+| ticket-ci 失败 | 查看 Actions 的失败步骤，运行 `bash tools/check.sh` 复现，修复后推送原分支 |
+| owner-review 等待批准 | 组员请求岳宏伟批准最新提交。新增推送后旧批准失效。组长本人发起的 PR 自动通过此项 |
+| 分支落后或发生冲突 | 在任务分支合入 origin/main，和涉及的负责人核对差异，重新检查并推送 |
 
 ## 自动检查做什么
 
@@ -48,4 +34,4 @@ git switch -c feat/sales-deposit upstream/main
 - Ruff 检查 Python 代码及格式，Node 检查 public 中的 JavaScript 模块语法。
 - 运行 unittest，包含领域规则、SQL 基类回滚和 OpenAPI 文档一致性。当前没有启动真实 MySQL、浏览器或外部语音服务，相关联调结果由提交人附在 PR。
 
-普通成员从 [AGENTS.md 第六节](../AGENTS.md) 开始。每次发起 PR 会显示[评审模板](../.github/pull_request_template.md)。
+普通成员从 [AGENTS.md 第二节](../AGENTS.md) 开始。每次发起 PR 会显示[评审模板](../.github/pull_request_template.md)。

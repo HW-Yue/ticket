@@ -8,10 +8,10 @@ from app.main import app
 
 ROOT = Path(__file__).resolve().parents[1] / "docs"
 AREAS = {
-    "aviation": "邹翔 · 航班运营",
-    "identity": "顾一诚 · 账号及旅客",
-    "sales": "刘炎旭 · 交易票务",
-    "aftersales": "胡海涛 · 售后运营",
+    "aviation": "航班运营",
+    "identity": "账号及旅客",
+    "sales": "交易票务",
+    "aftersales": "售后运营",
     "system": "公共框架",
 }
 
@@ -75,7 +75,7 @@ def render(spec):
     lines = [
         "# 机票预订系统接口手册",
         "",
-        "由 `python -m tools.export_api` 生成。使用示例见 [联调指南](联调指南.md)，完整约束见 [OpenAPI](openapi.json)。",
+        "按路由目录分组。人员分工见 [团队任务书](../AGENTS.md)。由 `python -m tools.export_api` 生成。使用示例见 [联调指南](联调指南.md)，完整约束见 [OpenAPI](openapi.json)。",
         "",
         "＊ 表示必填。花括号内是路径参数，其余散列参数使用查询串，JSON 表示请求体。响应列描述最终成功契约。待实现接口在鉴权和校验通过后返回 501。预览仅返回演示数据或空列表。",
         "",
