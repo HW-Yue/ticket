@@ -8,7 +8,7 @@ from app.schemas.identity.passengers import ProfileUpdate
 from app.schemas.identity.responses import Profile, RecentTraveler
 from app.schemas.shared import IdResult
 
-from .deps import ProfileStore
+from .deps import OrderStore, ProfileStore
 
 router = APIRouter(tags=["identity · passengers"])
 
@@ -16,10 +16,10 @@ router = APIRouter(tags=["identity · passengers"])
 @router.get(
     "/passengers",
     summary="查询本店最近经办的旅客",
-    openapi_extra={"x-stage": "预览", "x-access": "旅行社管理员"},
+    openapi_extra={"x-stage": "可用", "x-access": "旅行社管理员"},
 )
-def recent(user: AgencyUser) -> list[RecentTraveler]:
-    return use_cases.recent(user)
+def recent(store: OrderStore, user: AgencyUser) -> list[RecentTraveler]:
+    return use_cases.recent(user, store)
 
 
 @router.get(
@@ -52,11 +52,12 @@ def create(store: ProfileStore, data: ProfileCreate, user: AgencyUser) -> IdResu
     "/profiles/from-order/{key}",
     status_code=201,
     summary="将本店历史旅客存入档案",
-    openapi_extra={"x-stage": "待实现", "x-access": "旅行社管理员"},
-    responses={501: {"description": "待实现，未执行操作"}},
+    openapi_extra={"x-stage": "可用", "x-access": "旅行社管理员"},
 )
-def from_order(key: int, user: AgencyUser) -> IdResult:
-    return use_cases.from_order(key, user)
+def from_order(
+    key: int, store: ProfileStore, orders: OrderStore, user: AgencyUser
+) -> IdResult:
+    return use_cases.from_order(key, user, store, orders)
 
 
 @router.get(

@@ -4030,7 +4030,7 @@
             "HTTPBearer": []
           }
         ],
-        "x-stage": "预览",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       }
     },
@@ -4169,9 +4169,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4183,7 +4180,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       }
     },
@@ -4400,9 +4397,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4414,7 +4408,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       }
     },
@@ -4598,9 +4592,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4612,7 +4603,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       }
     },
@@ -4644,9 +4635,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4663,7 +4651,7 @@
             "HTTPBearer": []
           }
         ],
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       }
     },
@@ -4701,9 +4689,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4715,7 +4700,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       }
     },
@@ -4850,9 +4835,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4864,7 +4846,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       },
       "post": {
@@ -4899,9 +4881,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4913,7 +4892,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅客或旅行社管理员"
       }
     },
@@ -4938,9 +4917,6 @@
                 }
               }
             }
-          },
-          "501": {
-            "description": "待实现，未执行操作"
           }
         },
         "security": [
@@ -4948,7 +4924,7 @@
             "HTTPBearer": []
           }
         ],
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       }
     },
@@ -4986,9 +4962,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5000,7 +4973,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       }
     },
@@ -5048,9 +5021,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5062,7 +5032,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       }
     },
@@ -5110,9 +5080,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5124,7 +5091,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       }
     },
@@ -5172,9 +5139,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5186,7 +5150,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       }
     },
@@ -5234,9 +5198,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5248,7 +5209,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅客或旅行社管理员"
       }
     },
@@ -5296,9 +5257,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5310,7 +5268,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅客或旅行社管理员"
       }
     },
@@ -5342,7 +5300,7 @@
             "HTTPBearer": []
           }
         ],
-        "x-stage": "预览",
+        "x-stage": "可用",
         "x-access": "登录"
       },
       "post": {
@@ -5372,9 +5330,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5391,7 +5346,7 @@
             "HTTPBearer": []
           }
         ],
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       }
     },
@@ -5429,9 +5384,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5443,7 +5395,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "登录"
       },
       "put": {
@@ -5489,9 +5441,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5503,7 +5452,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       },
       "delete": {
@@ -5539,9 +5488,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -5553,7 +5499,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "航空公司管理员"
       }
     }
