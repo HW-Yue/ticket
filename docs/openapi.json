@@ -4085,7 +4085,7 @@
             }
           }
         },
-        "x-stage": "预览",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       },
       "post": {
@@ -4120,9 +4120,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4134,7 +4131,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       }
     },
@@ -4224,9 +4221,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4238,7 +4232,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       },
       "put": {
@@ -4284,9 +4278,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4298,7 +4289,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       },
       "delete": {
@@ -4334,9 +4325,6 @@
               }
             }
           },
-          "501": {
-            "description": "待实现，未执行操作"
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -4348,7 +4336,7 @@
             }
           }
         },
-        "x-stage": "待实现",
+        "x-stage": "可用",
         "x-access": "旅行社管理员"
       }
     },

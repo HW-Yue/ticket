@@ -14,6 +14,7 @@ class PassengerProfile(Aggregate):
     last4: str
     company: str = ""
     sex: str = ""
+    updated_at: datetime | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
